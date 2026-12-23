@@ -43,23 +43,22 @@
   var q = new URLSearchParams(location.search);
   var state = q.get("state") || "unavailable";
   var payBase = (window.SALUTE_APPLY && window.SALUTE_APPLY.payBase) || "https://nyqckfgiocbzovhwmvap.supabase.co/functions/v1/membership-pay/pay";
-  var APP = { ios: "https://apps.apple.com/us/app/salute-community/id6503336241", android: "https://play.google.com/store/apps/details?id=community.salute.members" };
   function btn(href, text, ghost) { var a = document.createElement("a"); a.className = "btn" + (ghost ? " ghost" : ""); a.href = href; a.textContent = text; if (/^https?:/.test(href) && href.indexOf(location.host) < 0) { a.target = "_blank"; a.rel = "noopener"; } return a; }
   function p(text) { var el = document.createElement("p"); el.textContent = text; return el; }
   var S = {
     paid: { eyebrow: "Payment received", title: "Welcome to SALUTE", lede: "Thank you. Your annual membership is active and your member access is switched on.",
-      body: ["Download the SALUTE app and sign in with the same email address you used to request your invitation. Your membership is connected automatically.",
-             "Your card is saved for your yearly renewal on this date next year. You will get a receipt from Stripe by email."],
-      actions: [[APP.ios, "Get the app for iPhone"], [APP.android, "Get the app for Android", true]] },
-    cancelled: { eyebrow: "Payment not completed", title: "No charge was made", lede: "You left the payment page before finishing. Your approval is still waiting for you.",
-      body: ["When you're ready, use the button below or the link in your approval email to complete your annual membership."],
+      body: ["Thank you for joining SALUTE. Please look out for your welcome email with ways to connect with the community.",
+             "Your card is saved for your yearly renewal on this date next year. "],
+      actions: [] },
+    cancelled: { eyebrow: "Payment not completed", title: "No charge was made", lede: "You left the payment page before finishing. Your invitation is still waiting for you.",
+      body: ["When you're ready, use the button below or the link in your invitation email to complete your annual membership."],
       actions: q.get("t") ? [[payBase + "?t=" + encodeURIComponent(q.get("t")), "Complete my membership"]] : [] },
     expired: { eyebrow: "Link expired", title: "This link has expired", lede: "For your security, payment links are valid for a limited time.",
       body: ["Email hello@salute.community and we'll send you a fresh link right away."], actions: [["mailto:hello@salute.community?subject=New%20membership%20payment%20link", "Ask for a new link"]] },
     already_paid: { eyebrow: "Already paid", title: "You're all set", lede: "We've already received your membership payment, so there's nothing more to pay.",
-      body: ["Sign in to the SALUTE app with the email you used to request your invitation."], actions: [[APP.ios, "Get the app for iPhone"], [APP.android, "Get the app for Android", true]] },
+      body: ["Please refer to your welcome email for ways to connect with the SALUTE community."], actions: [] },
     already_member: { eyebrow: "Already a member", title: "You're already a member", lede: "Our records show an active SALUTE membership for this email, so we haven't charged you again.",
-      body: ["If you think this is a mistake, email hello@salute.community."], actions: [[APP.ios, "Get the app for iPhone"]] },
+      body: ["If you think this is a mistake, email hello@salute.community."], actions: [] },
     unavailable: { eyebrow: "Link not available", title: "This link isn't active", lede: "This payment link is no longer active.",
       body: ["If you were expecting to complete your membership, email hello@salute.community and we'll help."], actions: [["https://www.salute.community", "Back to salute.community", true]] },
     error: { eyebrow: "Something went wrong", title: "Please try again", lede: "We couldn't open the payment page just now. No charge was made.",
