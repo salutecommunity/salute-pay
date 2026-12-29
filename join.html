@@ -104,6 +104,13 @@ section.hero.pay.sp.ns{padding-bottom:28px!important}
 .btn.full[disabled]{opacity:.45;cursor:default}.btn.full[disabled]:hover{background:#0b0b0b;color:#fff}
 .msg{color:#a3261b;font-size:14px;margin:0 0 14px;text-align:center}
 .dues.st{text-align:center}.dues.st .stp{color:#555;font-size:15px;line-height:1.7;margin:16px 0 28px}
+.promo{margin:0 0 18px;text-align:center}
+.plink{background:none;border:0;padding:0;font:inherit;font-size:13px;color:#0b0b0b;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.prow{display:flex;gap:0;margin-top:4px}.prow input{flex:1;min-width:0;border:1px solid #dcd8d0;border-right:0;padding:13px 14px;font:15px 'Neue Swiss',Helvetica,Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;background:#fff;border-radius:0;-webkit-appearance:none}
+.prow input:focus{outline:0;border-color:#0b0b0b}.prow button{background:#0b0b0b;color:#fff;border:1px solid #0b0b0b;padding:0 22px;font:12px Sw;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;border-radius:0}
+.prow button[disabled]{opacity:.45}
+.pmsg{color:#a3261b;font-size:13px;margin:8px 0 0}.pon{font-size:13px;color:#0b0b0b;margin:0}
+.was{display:block;font-size:22px;color:#9a9a9a;margin-bottom:6px}
 </style></head>
 <body>
 <header class="hd" id="hd"><nav class="cap"><span class="g">Private invitation</span></nav><a href="https://www.salute.community" aria-label="SALUTE home"><img class="logo" src="https://www.salute.community/assets/img/salute-logo.png" alt="SALUTE"></a><nav class="cap r"><a href="mailto:hello@salute.community">Questions?</a></nav></header>
@@ -118,14 +125,20 @@ section.hero.pay.sp.ns{padding-bottom:28px!important}
     <span class="cap g">Annual membership for</span>
     <p class="who" id="who">&nbsp;</p>
     <p class="em" id="em">&nbsp;</p>
-    <p class="price"><span id="amt">$200</span><small class="cap">per year</small></p>
+    <p class="price"><s id="was" class="was" hidden></s><span id="amt">$200</span><small class="cap" id="per">per year</small></p>
     <div class="rows"><div><span>Membership</span>SALUTE Annual</div><div><span>Member access</span>Starts once paid</div><div><span>Renewal</span>Yearly on your join date</div></div>
+    <div class="promo" id="promo">
+      <button type="button" class="plink" id="pshow">Have a code?</button>
+      <div class="prow" id="pform" hidden><input id="pcode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Discount code" aria-label="Discount code"><button type="button" id="papply">Apply</button></div>
+      <p class="pmsg" id="pmsg" hidden></p>
+      <p class="pon" id="pon" hidden><span id="ponc"></span> <button type="button" class="plink" id="prem">Remove</button></p>
+    </div>
     <form id="payform" novalidate>
       <div id="pe" class="pe"></div>
       <p id="msg" class="msg" role="alert" hidden></p>
       <button class="btn full" id="pay" type="submit" disabled>Complete my membership · <span class="amt2">$200</span></button>
     </form>
-    <p class="fine" style="margin-top:20px">By completing your membership, you agree to a <span class="amt2">$200</span> annual charge on your join date each year until you cancel, and to SALUTE's <a class="il" href="https://www.salute.community/terms-of-service">Terms of Service</a> and <a class="il" href="https://www.salute.community/privacy-policy">Privacy Policy</a>. Separately ticketed events and invitation-only offerings are not automatically included.</p>
+    <p class="fine" style="margin-top:20px">By completing your membership, you agree to <span id="terms">a <span class="amt2">$200</span> annual charge on your join date each year</span> until you cancel, and to SALUTE's <a class="il" href="https://www.salute.community/terms-of-service">Terms of Service</a> and <a class="il" href="https://www.salute.community/privacy-policy">Privacy Policy</a>. Separately ticketed events and invitation-only offerings are not automatically included.</p>
     <p class="cap sec2">Secure payment by Stripe</p>
   </aside>
   <aside class="dues wide st" id="state" hidden>
@@ -235,6 +248,33 @@ ctx.then(function(d){
   var pe=checkout.createPaymentElement({layout:'tabs'});pe.mount('#pe');
   var ready=false;pe.on('ready',function(){ready=true;$('pay').disabled=false;});
   var actionsP=checkout.loadActions();
+  var base=d.priceCents||20000;
+  function amtOf(x){if(!x)return null;if(typeof x.minorUnitsAmount==='number')return x.minorUnitsAmount;if(typeof x.amount==='number')return x.amount;if(typeof x.amount==='string'){var n=parseFloat(x.amount.replace(/[^0-9.]/g,''));return isNaN(n)?null:Math.round(n*100);}return null;}
+  function render(sess){
+    var tot=sess&&sess.total?amtOf(sess.total.total||sess.total):null;
+    var dl=(sess&&sess.discountAmounts)||[];
+    var on=dl.length>0&&tot!==null&&tot<base;
+    var a=money(on?tot:base);
+    $('amt').textContent=a;[].forEach.call(document.querySelectorAll('.amt2'),function(e){e.textContent=a});
+    $('was').hidden=!on;$('was').textContent=money(base);
+    $('per').textContent=on?'first year, then '+money(base)+' per year':'per year';
+    $('terms').innerHTML=on?'a <span class="amt2">'+a+'</span> charge today and a '+money(base)+' annual charge on your join date each year after':'a <span class="amt2">'+a+'</span> annual charge on your join date each year';
+    $('pshow').hidden=on;$('pon').hidden=!on;if(on){$('pform').hidden=true;var c=dl[0]&&(dl[0].promotionCode||dl[0].displayName)||'Code';$('ponc').textContent=String(c).toUpperCase()+' applied';}
+  }
+  checkout.on&&checkout.on('change',render);
+  function pmsg(m){$('pmsg').textContent=m||'';$('pmsg').hidden=!m;}
+  $('pshow').addEventListener('click',function(){$('pform').hidden=false;$('pshow').hidden=true;$('pcode').focus();});
+  $('pcode').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$('papply').click();}});
+  $('papply').addEventListener('click',function(){
+    var code=$('pcode').value.trim();if(!code){pmsg('Enter a code.');return;}
+    pmsg('');$('papply').disabled=true;
+    fetch(API.replace(/start$/,'code'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({t:t,code:code})}).then(function(r){return r.json()})
+    .then(function(v){if(!v||!v.ok)throw new Error(v&&v.reason==='error'?'We couldn\u2019t check that code. Please try again.':'That code isn\u2019t valid.');return actionsP;})
+    .then(function(r){if(r.type!=='success')throw new Error('Please try again.');return r.actions.applyPromotionCode(code).then(function(res){if(res&&res.type==='error')throw new Error(res.error&&res.error.message||'That code isn\u2019t valid.');render(res.session||(r.actions.getSession&&r.actions.getSession()));});})
+    .catch(function(e){pmsg(e&&e.message||'That code isn\u2019t valid.');})
+    .then(function(){$('papply').disabled=false;});
+  });
+  $('prem').addEventListener('click',function(){actionsP.then(function(r){return r.actions.removePromotionCode();}).then(function(res){render(res&&res.session||null);$('pon').hidden=true;$('pshow').hidden=false;$('pcode').value='';});});
   $('payform').addEventListener('submit',function(e){e.preventDefault();if(!ready)return;msg('');$('pay').disabled=true;$('pay').firstChild.nodeValue='Processing\u2026 ';
     actionsP.then(function(r){if(r.type!=='success')throw new Error((r.error&&r.error.message)||'Unable to load payment');return r.actions.confirm();})
     .then(function(res){if(res&&res.type==='error'){msg(res.error.message);$('pay').disabled=false;$('pay').firstChild.nodeValue='Complete my membership \u00b7 ';}})
