@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Complete your membership · SALUTE</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" sizes="32x32" href="https://www.salute.community/assets/img/favicon-32.png">
+<link rel="stylesheet" href="https://www.salute.community/assets/site.css">
+<link rel="stylesheet" href="https://www.salute.community/assets/inner.css">
+<style>
+/* Uses the live salute.community stylesheets; only page-specific pieces below. */
+.rv{opacity:1!important;transform:none!important}
+.pv{background:#0b0b0b;color:#fff;text-align:center;padding:9px 16px;font-size:10.5px}
+.hero.pay{padding-bottom:0}
+.hero.pay h1.sh{max-width:900px}
+.hero.pay .vr{animation:grow 1s .5s forwards}
+.hero.pay p.b{opacity:1;animation:none;max-width:600px}.hero.pay p.hl{font:400 clamp(22px,2vw,28px)/1.4 Ap;color:#0b0b0b;max-width:640px;margin-bottom:18px}
+/* checkout split */
+.co{display:grid;grid-template-columns:1.1fr 1fr;gap:90px;align-items:start}
+.ben{list-style:none;border-top:1px solid #e6e6e6;margin:8px 0 32px}.ben li{display:flex;gap:22px;align-items:baseline;border-bottom:1px solid #e6e6e6;padding:20px 0;font:400 21px/1.35 Ap}.ben i{font:11px Sw;letter-spacing:.14em;color:#999;font-style:normal}
+.co .kick,.co h2{text-align:left}.co h2{margin:0 0 26px}
+.dues{background:#f6f4f0;padding:52px 52px 44px;position:sticky;top:110px}
+.dues .who{font:400 34px/1.15 Ap;margin:14px 0 6px}
+.dues .em{color:#8c8c8c;font-size:14px}
+.price{font:400 96px/1 Ap;margin:30px 0 0}.price small{display:block;margin-top:14px;color:#8c8c8c;font:11px Sw;letter-spacing:.2em}
+.rows{border-top:1px solid #dcd8d0;margin:30px 0 28px}
+.rows div{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid #dcd8d0;font-size:14px}
+.rows span{color:#8c8c8c}
+.ap{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:54px;background:#0b0b0b;color:#fff;border:0;font:500 18px -apple-system,Helvetica,Arial,sans-serif;cursor:pointer}
+.orl{display:flex;align-items:center;gap:14px;margin:20px 0;color:#9a9a9a}.orl:before,.orl:after{content:"";flex:1;height:1px;background:#dcd8d0}
+.cf{background:#fff;border:1px solid #dcd8d0;margin-bottom:14px}
+.cf div{padding:16px;color:#a3a3a3;font-size:14px;border-bottom:1px solid #dcd8d0}.cf .two{display:grid;grid-template-columns:1fr 1fr;padding:0;border-bottom:0}.cf .two div{border-bottom:0}.cf .two div+div{border-left:1px solid #dcd8d0}
+.btn.full{display:block;width:100%;text-align:center;background:#0b0b0b;color:#fff;border-color:#0b0b0b;padding:19px 20px}.btn.full:hover{background:#fff;color:#000}
+.sec2{color:#9a9a9a;text-align:center;margin-top:18px}
+/* pillars with photos */
+.pl3{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:64px}
+.pl3 .fr{aspect-ratio:4/5;overflow:hidden;margin-bottom:24px}
+.pl3 i{display:block;color:#9a9a9a;font-style:normal;margin-bottom:12px}
+.pl3 h3{font:400 30px/1.15 Ap;margin-bottom:12px}
+.pl3 p{color:#666;font-size:14.5px;line-height:1.75}
+/* app compare */
+.cmp{width:100%;border-collapse:collapse;margin-top:64px;border-top:1px solid #111;text-align:left}
+.cmp th{font:11px Sw;letter-spacing:.2em;text-transform:uppercase;color:#8c8c8c;font-weight:400;padding:22px 0 18px;border-bottom:1px solid #e6e6e6}
+.cmp td{padding:20px 0;border-bottom:1px solid #e6e6e6;font:400 20px/1.35 Ap}
+.cmp .c{text-align:center;width:120px}
+.cmp td.c{font:400 14px Sw;color:#0b0b0b}.cmp td.n{color:#c7c7c7}
+.ben.app{max-width:760px;margin:56px auto 0}
+.lt{display:grid;grid-template-columns:1fr 1.15fr;gap:100px;align-items:center}
+.lt-ph .fr{aspect-ratio:4/5;overflow:hidden}
+.lt-tx .kick{text-align:left}
+.lt-tx p{font-size:16px;line-height:1.85;color:#444;margin-bottom:18px;max-width:520px}
+.lt-tx p.sal{font:400 34px/1.2 Ap;color:#0b0b0b;margin-bottom:26px}
+.lt-tx p.sig .amp{font-size:.7em;margin:0 6px}.lt-tx p.sig{font:italic 400 40px/1 Ap;color:#0b0b0b;margin:34px 0 10px}
+.qt{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:72px;border-top:1px solid #333}
+.qt figure{margin:0;padding:44px 36px 10px 0;display:flex;flex-direction:column}
+.qt figure+figure{padding-left:36px;border-left:1px solid #333}
+.qt img{width:64px;height:64px;border-radius:50%;object-fit:cover;filter:grayscale(1);margin-bottom:26px}
+.qt blockquote{font:400 21px/1.45 Ap;color:#fff;flex:1}
+.qt figcaption{margin-top:26px}.qt b{display:block;font:400 15px Sw;color:#fff;margin-bottom:6px}.qt span{font-size:12.5px;line-height:1.6;color:#9a9a9a}
+@media(max-width:860px){.lt{grid-template-columns:1fr;gap:44px}.lgg{grid-template-columns:repeat(3,1fr)}.qt{grid-template-columns:1fr}.qt figure,.qt figure+figure{padding:36px 0;border-left:0;border-bottom:1px solid #333}}
+.lp{background:#f6f4f0;padding:96px var(--g) 110px}
+.paper{max-width:760px;margin:0 auto;background:#fff;padding:72px 84px 64px;box-shadow:0 1px 0 #e6e1d7,0 30px 60px -40px rgba(0,0,0,.25)}
+.ph-top{display:flex;justify-content:space-between;gap:20px;border-bottom:1px solid #e6e6e6;padding-bottom:22px;margin-bottom:48px}
+.paper p{font:400 19px/1.75 Ap;color:#2a2a2a;margin-bottom:22px}
+.paper p.sal{font:400 clamp(40px,4.4vw,60px)/1.05 Ap;color:#0b0b0b;margin-bottom:36px}
+.paper p.lead{font-size:24px;line-height:1.55;color:#0b0b0b}
+.paper p.close{margin:40px 0 6px}
+.sigs{display:flex;gap:64px;margin-bottom:8px}
+.sigs p.sig{font:italic 400 40px/1.1 Ap;color:#0b0b0b;margin:0 0 8px}
+.lpa{justify-content:flex-start;border-top:1px solid #e6e6e6;padding-top:40px;margin-top:48px}
+@media(max-width:860px){.lp{padding:40px 14px 56px}.paper{padding:40px 24px 36px}.paper p{font-size:17.5px}.paper p.lead{font-size:20px}.sigs{gap:36px}.sigs p.sig{font-size:32px}.ph-top{flex-direction:column;gap:6px;margin-bottom:34px}.lpa{flex-direction:column;align-items:stretch;text-align:center}}
+.ltr{max-width:620px;margin:0 auto;text-align:center}
+.ltr p{font-size:16px;line-height:1.85;color:#555;margin-bottom:20px}
+.ltr p.sal{font:italic 400 clamp(26px,2.4vw,34px)/1.2 Ap;color:#0b0b0b;margin-bottom:26px}
+.ltr p.lead{font:400 clamp(21px,1.9vw,26px)/1.45 Ap;color:#0b0b0b;margin-bottom:26px}
+.ltr p.close{margin:36px 0 8px;color:#8c8c8c}
+.ltr .sigs{display:flex;justify-content:center;gap:64px}
+.ltr p.sig{font:italic 400 36px/1.1 Ap;color:#0b0b0b;margin:0 0 8px}
+.hero.pay .acts{margin-top:52px}
+@media(max-width:860px){.ltr p.sig{font-size:30px}.ltr .sigs{gap:36px}}
+@media(max-width:860px){
+ .co{grid-template-columns:1fr;gap:56px}.dues{position:static;padding:34px 22px;order:-1}.price{font-size:72px}
+ .pl3{grid-template-columns:1fr;gap:48px}.cmp td{font-size:17px}.cmp .c{width:64px}
+ .hd{grid-template-columns:auto 1fr;}.hd nav{display:flex!important}.hd nav:first-child{display:none!important}.hd nav.r{justify-content:flex-end}
+}
+</style>
+<style>
+.paysec{padding:0 24px 96px;text-align:center}
+.paywrap{max-width:520px;margin:0 auto}
+.hero.pay{padding-top:72px!important;padding-bottom:44px!important;min-height:0!important;height:auto!important}
+@media(max-width:560px){.hero.pay{padding-top:48px!important;padding-bottom:28px!important}.paysec{padding:0 16px 64px}}
+.dues.wide>.cap.g,.dues.wide .who,.dues.wide .em,.dues.wide .price{text-align:center;display:block}
+.dues.wide .price{font-size:52px!important;line-height:1!important;margin:22px 0 26px!important}
+.dues.wide .price small{display:block;margin-top:10px;text-align:center}
+.dues.wide{text-align:left;margin:0 auto}
+#included .ben{display:inline-block;text-align:left;margin:28px auto}
+#included p.b{max-width:620px;margin-left:auto;margin-right:auto}
+.hero.pay .vr{margin:32px auto 0!important;height:56px!important}
+.hero.pay{padding-bottom:32px!important}
+section.hero.pay.sp.ns{padding-bottom:28px!important}
+</style><style>
+.pe{min-height:120px;margin:0 0 18px;text-align:left}
+.btn.full[disabled]{opacity:.45;cursor:default}.btn.full[disabled]:hover{background:#0b0b0b;color:#fff}
+.msg{color:#a3261b;font-size:14px;margin:0 0 14px;text-align:center}
+.dues.st{text-align:center}.dues.st .stp{color:#555;font-size:15px;line-height:1.7;margin:16px 0 28px}
+</style></head>
+<body>
+<header class="hd" id="hd"><nav class="cap"><span class="g">Private invitation</span></nav><a href="https://www.salute.community" aria-label="SALUTE home"><img class="logo" src="https://www.salute.community/assets/img/salute-logo.png" alt="SALUTE"></a><nav class="cap r"><a href="mailto:hello@salute.community">Questions?</a></nav></header>
+
+<section class="hero sp pay ns">
+  <span class="kick cap">Welcome to the community</span>
+  <h1 class="sh">Welcome to SALUTE</h1>
+  <div class="vr"></div>
+</section>
+
+<section class="paysec" id="complete"><div class="paywrap"><aside class="dues wide" id="box">
+    <span class="cap g">Annual membership for</span>
+    <p class="who" id="who">&nbsp;</p>
+    <p class="em" id="em">&nbsp;</p>
+    <p class="price"><span id="amt">$200</span><small class="cap">per year</small></p>
+    <div class="rows"><div><span>Membership</span>SALUTE Annual</div><div><span>Member access</span>Starts once paid</div><div><span>Renewal</span>Yearly on your join date</div></div>
+    <form id="payform" novalidate>
+      <div id="pe" class="pe"></div>
+      <p id="msg" class="msg" role="alert" hidden></p>
+      <button class="btn full" id="pay" type="submit" disabled>Complete my membership · <span class="amt2">$200</span></button>
+    </form>
+    <p class="fine" style="margin-top:20px">By completing your membership, you agree to a <span class="amt2">$200</span> annual charge on your join date each year until you cancel, and to SALUTE's <a class="il" href="https://www.salute.community/terms-of-service">Terms of Service</a> and <a class="il" href="https://www.salute.community/privacy-policy">Privacy Policy</a>. Separately ticketed events and invitation-only offerings are not automatically included.</p>
+    <p class="cap sec2">Secure payment by Stripe</p>
+  </aside>
+  <aside class="dues wide st" id="state" hidden>
+    <span class="cap g">Your invitation</span>
+    <p class="who" id="sth">&nbsp;</p>
+    <p class="stp" id="stp"></p>
+    <a class="btn full" href="mailto:hello@salute.community">Email hello@salute.community</a>
+  </aside></div></section>
+
+<section class="sec bt" id="included"><div class="wrap" style="max-width:760px;text-align:center">
+    <span class="kick cap">What you'll find</span>
+    <h2>Grow with the community. <em>Give to it.</em></h2>
+    <ul class="ben"><li><i class="cap">01</i><span>Build relationships across industries and generations.</span></li><li><i class="cap">02</i><span>Learn through shared expertise, masterclasses, and workshops.</span></li><li><i class="cap">03</i><span>Take part in curated, interest-led gatherings.</span></li><li><i class="cap">04</i><span>Share knowledge, make introductions, and support others.</span></li></ul>
+    <p class="b">Through our Give + Ask approach, everyone is invited to contribute, and to ask for support.</p>
+    <p class="b" style="margin-top:16px">We work to keep dues accessible. Sponsorship and contributions help sustain the community beyond membership fees. As we grow, pricing may evolve, but keeping costs down remains part of our philosophy.</p>
+  </div></section>
+
+<section class="sec cream" id="joining"><div class="wrap">
+  <span class="kick cap">Our purpose</span>
+  <h2>Access. Visibility. <em>Connection.</em></h2>
+  <p class="lede">What your membership makes possible.</p>
+  <div class="pl3">
+    <div><div class="fr"><img src="https://www.salute.community/assets/img/new/N24.jpg" alt="A senior leader in conversation with SALUTE members"></div><i class="cap">01</i><h3>Access</h3><p>To people, perspectives, and opportunity. Relationships beyond the rooms you already know, with members and allies who make introductions and open doors.</p></div>
+    <div><div class="fr"><img src="https://www.salute.community/assets/g/visionary-series-with-anish-melwani-06.jpg" alt="A conversation on stage at the SALUTE Visionary Series"></div><i class="cap">02</i><h3>Visibility</h3><p>For leadership that deserves to be seen. Through S.SUITE, BCC'd and our stages, we make the depth of South Asian women's leadership visible.</p></div>
+    <div><div class="fr"><img src="https://www.salute.community/assets/img/new/N36.jpg" alt="SALUTE members together at a long dinner table"></div><i class="cap">03</i><h3>Connection</h3><p>Built on trust. Designed to last. Curated gatherings and a private network that turn introductions into lasting relationships.</p></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <span class="kick cap">Where our members lead</span>
+  <h2>You're in <em>good company.</em></h2>
+  <div class="lgg">
+    <div><img src="https://www.salute.community/assets/logos/czi.png" alt=""></div><div><img src="https://www.salute.community/assets/logos/stanford-medicine.png" alt=""></div><div><img src="https://www.salute.community/assets/logos/beautymatter.png" alt=""></div><div><img src="https://www.salute.community/assets/logos/l4.png" alt=""></div><div><img src="https://www.salute.community/assets/logos/l5.png" alt=""></div><div><img src="https://www.salute.community/assets/logos/l6.png" alt=""></div><div><img src="https://www.salute.community/assets/logos/l7.png" alt=""></div><div><img src="https://www.salute.community/assets/logos/jpmorganchase.png" alt=""></div><div><img src="https://www.salute.community/assets/logos/l9.png" alt=""></div><div><img src="https://www.salute.community/assets/logos/l10.png" alt=""></div><div><img src="https://www.salute.community/assets/logos/l11.png" alt=""></div><div><img src="https://www.salute.community/assets/logos/l12.png" alt=""></div>
+  </div>
+</div></section>
+
+<section class="sec dark"><div class="wrap">
+  <span class="kick cap">In their words</span>
+  <h2>From <em>our members.</em></h2>
+  <div class="qt">
+    <figure><img src="https://www.salute.community/assets/q/neela-montgomery.jpg" alt="Neela Montgomery"><blockquote>“SALUTE is building a community of South Asian executive women that, as I shared my own career and life journey, reminded me that it would have been amazing to have that earlier in life.”</blockquote><figcaption><b>Neela Montgomery</b><span>Board Director, Logitech &amp; Ahold Delhaize · Former CEO, Orveon Global &amp; Crate &amp; Barrel</span></figcaption></figure>
+    <figure><img src="https://www.salute.community/assets/people/deevana-palazzolo.jpg" alt="Deevana Palazzolo"><blockquote>“I feel like SALUTE introduced me to a new world of inspiring, thoughtful, generous, and kind women.”</blockquote><figcaption><b>Deevana Palazzolo</b><span>Managing Director, J.P. Morgan Private Bank</span></figcaption></figure>
+    <figure><img src="https://www.salute.community/assets/q/amna-khilji.jpg" alt="Amna Khilji"><blockquote>“SALUTE has not only enriched my professional network, but has also left an indelible mark on my belief in the power of collaboration and community.”</blockquote><figcaption><b>Amna Khilji</b><span>Global Head of Client Development, Audeliss</span></figcaption></figure>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <span class="kick cap">Programs</span>
+  <h2>Where the community <em>comes together.</em></h2>
+  <p class="lede">From intimate dinners to signature conversations, all year round. Members receive invitations directly.</p>
+  <div class="cells c3 w">
+    <div><i class="cap">Signature conversations</i><b>The Visionary Series</b><p>Fireside-style conversations with senior leaders, founders, investors, and changemakers shaping what comes next.</p></div>
+    <div><i class="cap">Learning &amp; masterclasses</i><b>SALUTE Talks &amp; Labs</b><p>Practical sessions, workshops, panels, and masterclasses that give members tools, frameworks, and insight they can apply.</p></div>
+    <div><i class="cap">Intimate dinners</i><b>On the Table</b><p>Intimate, prompt-led dinners for a curated group of leaders, moving the conversation beyond titles.</p></div>
+    <div><i class="cap">Invite-only dinner salon</i><b>The Forum</b><p>Bite-size, theme-led courses: Power Players, a micro-panel, and a featured fireside chat around one timely theme.</p></div>
+    <div><i class="cap">Regional &amp; member-led</i><b>Socials</b><p>Lighter-touch local gatherings led by members in key cities, over coffee, cocktails, brunch, a walk, or a cultural outing.</p></div>
+    <div><i class="cap">Mentorship · Coming soon</i><b>SALUTE Exchange</b><p>A one-to-one mentor–mentee series rooted in paying it forward.</p></div>
+  </div>
+</div></section>
+
+
+<section class="sec dark"><div class="wrap">
+  <span class="kick cap">Getting started</span>
+  <h2>Three steps <em>to welcome.</em></h2>
+  <div class="bigr">
+    <div><span class="num">01</span><h3>Complete</h3><p>Pay securely above. You'll receive a receipt by email.</p></div>
+    <div><span class="num">02</span><h3>Share</h3><p>Create your member graphic and add SALUTE to your LinkedIn profile.</p></div>
+    <div><span class="num">03</span><h3>Join us</h3><p>Watch your inbox. Members receive invitations directly to SALUTE gatherings throughout the year.</p></div>
+  </div>
+</div></section>
+
+<section class="sec cream" style="text-align:center"><div class="wrap" style="max-width:640px">
+  <span class="kick cap">Questions</span>
+  <h2>We're <em>here to help.</em></h2>
+  <p class="b" style="margin-top:20px">This invitation is personal to you. Write to <a class="il" href="mailto:hello@salute.community">hello@salute.community</a> with any questions about your membership.</p>
+  <div class="acts c"><a class="btn dk" href="#complete">Complete my membership</a></div>
+</div></section>
+
+<footer class="ft"><div class="wrap"><div><img class="logo" src="https://www.salute.community/assets/img/salute-logo.png" style="filter:invert(1)" alt="SALUTE"><p>A 501(c)(3) nonprofit and curated private professional network for those who identify as South Asian women, and their allies. Shared opportunity.</p></div><div><h4>SALUTE</h4><a href="https://www.salute.community/about">About</a><a href="https://www.salute.community/community">Community</a><a href="https://www.salute.community/membership">Membership</a><a href="https://www.salute.community/support">Support</a></div><div><h4>Programs</h4><a href="https://www.salute.community/programs">Programs</a><a href="https://www.ssuite.org">S.SUITE</a><a href="https://www.salute.community/calendar">Calendar</a></div><div><h4>Follow</h4><a href="https://www.salute.community/bccd">BCC'd</a><a href="https://www.instagram.com/salute.community/">Instagram</a><a href="https://www.linkedin.com/company/salutecommunity/">LinkedIn</a></div><div><h4>Help</h4><a href="https://www.salute.community/faq">FAQs</a><a href="https://www.salute.community/terms-of-service">Terms of Service</a><a href="https://www.salute.community/privacy-policy">Privacy Policy</a></div></div></footer><div class="fb cap"><span>© 2026 SALUTE Foundation</span><span><a href="https://www.salute.community/terms-of-service">Terms of Service</a> · <a href="https://www.salute.community/privacy-policy">Privacy Policy</a></span></div>
+<script src="https://js.stripe.com/endive/stripe.js"></script>
+<script>
+(function(){
+var API='https://nyqckfgiocbzovhwmvap.supabase.co/functions/v1/membership-pay-embed/start';
+var PK='pk_live_51IAic1Jk9JAYiIqLdWPbiuwxgsppqVsbvA2WSfShwPJh6oLcz1xxscwE4m32F20VF7EIbFFU1qODx0LFbxnR8saN007cWikxqy';
+var t=new URLSearchParams(location.search).get('t')||'';
+var $=function(id){return document.getElementById(id)};
+var STATES={expired:['This invitation has expired','Your personal link is no longer active. Write to us and we\u2019ll send you a fresh one.'],
+ already_member:['You\u2019re already a member','Our records show an active SALUTE membership for this email, so there\u2019s nothing to pay. Nothing was charged.'],
+ already_paid:['Your membership is complete','This invitation has already been paid. Watch your inbox for your welcome email.'],
+ unavailable:['This link isn\u2019t active','Please use the button in your most recent invitation email, or write to us for help. Nothing was charged.'],
+ error:['Something went wrong','We couldn\u2019t load your payment details. Nothing was charged. Please try again shortly or write to us.']};
+function showState(k){var v=STATES[k]||STATES.unavailable;$('box').hidden=true;$('state').hidden=false;$('sth').textContent=v[0];$('stp').textContent=v[1];}
+function msg(m){var e=$('msg');e.textContent=m||'';e.hidden=!m;}
+function money(c){return '$'+(c/100).toLocaleString('en-US',{minimumFractionDigits:c%100?2:0});}
+if(!t){showState('unavailable');return;}
+var ctx=fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({t:t})}).then(function(r){return r.json()});
+ctx.then(function(d){
+  if(!d||d.state!=='ok'||!d.clientSecret){showState(d&&d.state?d.state:'error');return;}
+  $('who').textContent=[d.firstName,d.lastName].filter(Boolean).join(' ')||'SALUTE member';
+  $('em').textContent=d.email||'';
+  var a=money(d.priceCents||20000);$('amt').textContent=a;[].forEach.call(document.querySelectorAll('.amt2'),function(e){e.textContent=a});
+  var stripe=Stripe(PK);
+  var checkout=stripe.initCheckoutElementsSdk({clientSecret:Promise.resolve(d.clientSecret),elementsOptions:{
+    fonts:[{family:'Neue Swiss',src:'url(https://www.salute.community/assets/fonts/neue-swiss-regular.woff)',weight:'400'}],
+    appearance:{theme:'stripe',variables:{colorPrimary:'#0b0b0b',colorText:'#0b0b0b',colorBackground:'#ffffff',colorDanger:'#a3261b',borderRadius:'0px',fontFamily:'Neue Swiss, Helvetica, Arial, sans-serif',spacingUnit:'4px'},
+      rules:{'.Input':{border:'1px solid #dcd8d0',boxShadow:'none',padding:'14px'},'.Input:focus':{border:'1px solid #0b0b0b',boxShadow:'none'},'.Label':{fontSize:'12px',letterSpacing:'.04em',color:'#6b6b6b'}}}}});
+  var pe=checkout.createPaymentElement({layout:'tabs'});pe.mount('#pe');
+  var ready=false;pe.on('ready',function(){ready=true;$('pay').disabled=false;});
+  var actionsP=checkout.loadActions();
+  $('payform').addEventListener('submit',function(e){e.preventDefault();if(!ready)return;msg('');$('pay').disabled=true;$('pay').firstChild.nodeValue='Processing\u2026 ';
+    actionsP.then(function(r){if(r.type!=='success')throw new Error((r.error&&r.error.message)||'Unable to load payment');return r.actions.confirm();})
+    .then(function(res){if(res&&res.type==='error'){msg(res.error.message);$('pay').disabled=false;$('pay').firstChild.nodeValue='Complete my membership \u00b7 ';}})
+    .catch(function(err){msg((err&&err.message)||'Payment could not be completed. Nothing was charged.');$('pay').disabled=false;$('pay').firstChild.nodeValue='Complete my membership \u00b7 ';});
+  });
+}).catch(function(){showState('error');});
+})();
+</script>
+</body>
+</html>
