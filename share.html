@@ -68,18 +68,18 @@ function rule(y,w){x.fillStyle='rgba(255,255,255,.55)';x.fillRect(W/2-w/2,y,w,1.
 function drawLogo(w,y){if(logo.complete&&logo.width){const h=logo.height*w/logo.width;x.drawImage(logo,(W-w)/2,y,w,h);return h}return 0}
 function drawGeneric(){
   x.fillStyle='#0b0b0b';x.fillRect(0,0,W,H);
-  x.fillStyle='#f8f6f2';x.textAlign='center';x.textBaseline='alphabetic';
-  x.font='400 102px Ap';x.fillText('Proud to be',W/2,365);
-  x.font='400 102px Ap';x.fillText('a member of',W/2,480);
-  drawLogo(560,565);
-  x.fillStyle='#827e77';x.fillRect(W/2-45,855,90,1.5);
-  x.font='400 31px Sw';x.fillStyle='#d8d4ce';
+  x.fillStyle='#ffffff';x.textAlign='center';x.textBaseline='alphabetic';
+  x.font='400 84px Ap';x.fillText('Proud to be',W/2,320);
+  x.font='400 84px Ap';x.fillText('a member of',W/2,415);
+  drawLogo(560,480);
+  x.fillStyle='#ffffff';x.fillRect(W/2-45,740,90,1.5);
+  x.font='400 31px Sw';x.fillStyle='#ffffff';
   const lines=['A 501(c)(3) nonprofit and private professional',
     'organization focused on expanding access,',
     'visibility, and connection for South Asian women',
     'leaders, nonbinary individuals, and allies.'];
-  lines.forEach((line,i)=>x.fillText(line,W/2,940+i*48));
-  spaced('South Asian Leaders Unite to Empower',14,W/2,1225,'#8a847b');
+  lines.forEach((line,i)=>x.fillText(line,W/2,820+i*48));
+  spaced('South Asian Leaders Unite to Empower',14,W/2,1090,'#ffffff');
 }
 function draw(){
   x.fillStyle='#000';x.fillRect(0,0,W,H);
